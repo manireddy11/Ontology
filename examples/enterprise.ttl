@@ -1,0 +1,16 @@
+@prefix ex: <https://example.org/ontoforge/enterprise#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+ex:Enterprise a owl:Ontology .
+ex:Person a owl:Class .
+ex:Employee a owl:Class ; rdfs:subClassOf ex:Person .
+ex:Engineer a owl:Class ; rdfs:subClassOf ex:Employee .
+ex:Department a owl:Class ; owl:disjointWith ex:Person .
+ex:Project a owl:Class .
+ex:worksIn a owl:ObjectProperty ; rdfs:domain ex:Employee ; rdfs:range ex:Department .
+ex:assignedTo a owl:ObjectProperty ; rdfs:domain ex:Employee ; rdfs:range ex:Project .
+ex:name a owl:DatatypeProperty ; rdfs:range xsd:string .
+ex:Asha a ex:Engineer ; ex:name "Asha" ; ex:worksIn ex:Platform ; ex:assignedTo ex:Atlas .
+ex:Platform ex:name "Platform" .
+ex:Atlas ex:name "Atlas" .

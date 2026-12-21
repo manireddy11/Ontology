@@ -1,0 +1,3 @@
+PREFIX ex: <https://example.org/ontoforge/enterprise#>
+SELECT ?employee ?name WHERE { ?employee a ex:Employee ; ex:name ?name . }
+ORDER BY ?name
